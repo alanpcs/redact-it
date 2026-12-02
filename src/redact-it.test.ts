@@ -1,5 +1,5 @@
 import { redactIt } from './redact-it';
-import { ReplacerFunction } from '../typings';
+import type { ReplacerFunction } from '../typings';
 
 const defaultObject = {
   password: 'very.strong.password123',
