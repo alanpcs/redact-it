@@ -4,13 +4,16 @@ import tsparser from '@typescript-eslint/parser';
 import pluginJest from 'eslint-plugin-jest';
 
 export default [
+  {
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**'],
+  },
   eslint.configs.recommended,
   {
     files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
       parser: tsparser,
       parserOptions: {
-        ecmaVersion: 7,
+        ecmaVersion: 'latest',
         sourceType: 'module',
       },
       globals: {
@@ -27,6 +30,7 @@ export default [
       '@typescript-eslint': tseslint,
     },
     rules: {
+      'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-use-before-define': 'off',
@@ -41,8 +45,7 @@ export default [
     },
   },
   {
-    // update this to match your test files
-    files: ['**/*.spec.js', '**/*.test.js'],
+    files: ['**/*.test.ts', '**/*.spec.ts'],
     plugins: { jest: pluginJest },
     languageOptions: {
       globals: pluginJest.environments.globals.globals,

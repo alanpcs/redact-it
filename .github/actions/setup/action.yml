@@ -1,19 +1,16 @@
 name: 'Setup Node.js and Dependencies'
-description: 'Sets up Node.js and installs dependencies with caching'
+description: 'Sets up Node.js and pnpm, then installs dependencies with caching'
 runs:
   using: composite
   steps:
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v4
     - name: Setup Node.js
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v4
       with:
-        node-version: 24
+        node-version: 26
         registry-url: 'https://registry.npmjs.org'
-    - name: Restore cache
-      uses: actions/cache@v3
-      with:
-        path: |
-          node_modules
-          .yarn/cache
-        key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-yarn-
+        cache: 'pnpm'
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+      shell: bash

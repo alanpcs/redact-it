@@ -9,31 +9,30 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Setup Node.js and set registry to github
-        uses: actions/setup-node@v1
-        with:
-          node-version: 24
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
       - name: Run tests
-        run: yarn test
+        run: pnpm test
 
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      - name: Setup Node.js and set registry to github
+        uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           registry-url: 'https://npm.pkg.github.com'
+          cache: 'pnpm'
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - run: yarn build
+        run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - name: Parse version from git tag
         run: |
           git describe --tags --abbrev=0 | cut -d "v" -f 2 > VERSION
-          yarn version --new-version $(cat VERSION) --no-git-tag-version
+          npm version "$(cat VERSION)" --no-git-tag-version
 
       - name: Publishes to Github packages
         run: |
@@ -42,9 +41,9 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
       - name: Publishes to NPM
         run: |
