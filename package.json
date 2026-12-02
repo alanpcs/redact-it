@@ -49,7 +49,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/alanpcs/redact-it.git"
+    "url": "git+https://github.com/alanpcs/redact-it.git"
   },
   "engines": {
     "node": "26"
